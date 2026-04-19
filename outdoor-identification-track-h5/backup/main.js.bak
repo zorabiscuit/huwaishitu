@@ -1,0 +1,322 @@
+// 全局状态
+const AppState = {
+    currentPage: 'home',
+    isTracking: false,
+    trackData: null,
+    userProfile: {
+        name: '户外爱好者',
+        avatar: 'default'
+    },
+    collections: [],
+    tracks: []
+};
+
+// DOM 加载完成后初始化
+document.addEventListener('DOMContentLoaded', function() {
+    initializeHomePage();
+    initializeModals();
+    initializeNavigation();
+
+    // 模拟加载用户数据
+    loadUserData();
+});
+
+// 初始化首页交互
+function initializeHomePage() {
+    const btnIdentification = document.getElementById('btn-identification');
+    const btnTrack = document.getElementById('btn-track');
+    const btnOfflineMap = document.getElementById('btn-offline-map');
+
+    if (btnIdentification) {
+        btnIdentification.addEventListener('click', function() {
+            window.location.href = 'identification.html';
+        });
+    }
+
+    if (btnTrack) {
+        btnTrack.addEventListener('click', function() {
+            window.location.href = 'track.html';
+        });
+    }
+
+    if (btnOfflineMap) {
+        btnOfflineMap.addEventListener('click', function(e) {
+            e.preventDefault();
+            showToast('离线地图下载功能开发中...');
+        });
+    }
+}
+
+// 初始化模态框
+function initializeModals() {
+    const btnHelp = document.getElementById('btn-help');
+    const helpModal = document.getElementById('help-modal');
+    const closeHelpModal = document.getElementById('close-help-modal');
+
+    if (btnHelp && helpModal) {
+        btnHelp.addEventListener('click', function() {
+            helpModal.style.display = 'flex';
+        });
+    }
+
+    if (closeHelpModal && helpModal) {
+        closeHelpModal.addEventListener('click', function() {
+            helpModal.style.display = 'none';
+        });
+    }
+
+    // 点击模态框外部关闭
+    window.addEventListener('click', function(event) {
+        if (event.target === helpModal) {
+            helpModal.style.display = 'none';
+        }
+    });
+}
+
+// 初始化导航
+function initializeNavigation() {
+    // 处理页面返回按钮（如果存在）
+    const backButtons = document.querySelectorAll('.btn-back');
+    backButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            window.history.back();
+        });
+    });
+}
+
+// 加载用户数据（模拟）
+function loadUserData() {
+    // 模拟从本地存储加载
+    const savedCollections = localStorage.getItem('outdoor_collections');
+    const savedTracks = localStorage.getItem('outdoor_tracks');
+    const savedProfile = localStorage.getItem('outdoor_profile');
+
+    if (savedCollections) {
+        try {
+            AppState.collections = JSON.parse(savedCollections);
+        } catch(e) {
+            AppState.collections = [];
+        }
+    }
+
+    if (savedTracks) {
+        try {
+            AppState.tracks = JSON.parse(savedTracks);
+        } catch(e) {
+            AppState.tracks = [];
+        }
+    }
+
+    if (savedProfile) {
+        try {
+            AppState.userProfile = JSON.parse(savedProfile);
+        } catch(e) {
+            // 保持默认
+        }
+    }
+
+    // 如果没有数据，添加一些示例数据
+    if (AppState.collections.length === 0) {
+        AppState.collections = [
+            {
+                id: 1,
+                type: 'plant',
+                name: '银杏',
+                scientificName: 'Ginkgo biloba',
+                description: '银杏科银杏属植物，落叶乔木，叶子扇形，秋季变黄，被称为"活化石"。',
+                imageUrl: 'https://via.placeholder.com/150x150/4CAF50/FFFFFF?text=银杏',
+                date: '2023-10-15'
+            },
+            {
+                id: 2,
+                type: 'mountain',
+                name: '黄山',
+                altitude: '1864.8米',
+                description: '位于安徽省南部，以奇松、怪石、云海、温泉四绝著称，世界文化与自然双重遗产。',
+                imageUrl: 'https://via.placeholder.com/150x150/2196F3/FFFFFF?text=黄山',
+                date: '2023-11-20'
+            }
+        ];
+        saveCollections();
+    }
+
+    if (AppState.tracks.length === 0) {
+        AppState.tracks = [
+            {
+                id: 1,
+                name: '西湖环湖徒步',
+                date: '2023-10-10',
+                distance: '8.5',
+                duration: '2小时15分',
+                elevationGain: '120',
+                maxAltitude: '45',
+                avgPace: '15:52',
+                imageUrl: 'https://via.placeholder.com/300x150/4CAF50/FFFFFF?text=西湖轨迹'
+            },
+            {
+                id: 2,
+                name: '紫金山徒步',
+                date: '2023-10-25',
+                distance: '12.3',
+                duration: '3小时40分',
+                elevationGain: '450',
+                maxAltitude: '448.9',
+                avgPace: '17:56',
+                imageUrl: 'https://via.placeholder.com/300x150/2196F3/FFFFFF?text=紫金山轨迹'
+            }
+        ];
+        saveTracks();
+    }
+}
+
+// 保存收藏数据到本地存储
+function saveCollections() {
+    localStorage.setItem('outdoor_collections', JSON.stringify(AppState.collections));
+}
+
+// 保存轨迹数据到本地存储
+function saveTracks() {
+    localStorage.setItem('outdoor_tracks', JSON.stringify(AppState.tracks));
+}
+
+// 保存用户资料到本地存储
+function saveProfile() {
+    localStorage.setItem('outdoor_profile', JSON.stringify(AppState.userProfile));
+}
+
+// 显示Toast消息
+function showToast(message, duration = 3000) {
+    // 移除已有的toast
+    const existingToast = document.querySelector('.toast');
+    if (existingToast) {
+        existingToast.remove();
+    }
+
+    // 创建toast元素
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #323232;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 4px;
+        z-index: 10000;
+        font-size: 14px;
+        opacity: 0;
+        transition: opacity 0.3s;
+    `;
+
+    document.body.appendChild(toast);
+
+    // 显示toast
+    setTimeout(() => {
+        toast.style.opacity = '1';
+    }, 10);
+
+    // 隐藏并移除toast
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.remove();
+            }
+        }, 300);
+    }, duration);
+}
+
+// 获取当前位置（模拟）
+function getCurrentLocation() {
+    return new Promise((resolve) => {
+        // 模拟GPS获取
+        setTimeout(() => {
+            resolve({
+                latitude: 30.2741 + (Math.random() - 0.5) * 0.01,
+                longitude: 120.1551 + (Math.random() - 0.5) * 0.01,
+                altitude: 50 + Math.random() * 100,
+                accuracy: 10 + Math.random() * 20
+            });
+        }, 500);
+    });
+}
+
+// 模拟识别植物/山峰
+function simulateIdentification(imageFile, type = 'plant') {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            if (type === 'plant') {
+                const plants = [
+                    {
+                        name: '银杏',
+                        scientificName: 'Ginkgo biloba',
+                        family: '银杏科',
+                        description: '银杏是银杏科、银杏属植物，乔木，高达40米，胸径可达4米。叶扇形，有长柄，淡绿色，秋季变黄。',
+                        isToxic: false,
+                        habitat: '喜光，耐寒，适应性强',
+                        imageUrl: 'https://via.placeholder.com/300x200/4CAF50/FFFFFF?text=银杏'
+                    },
+                    {
+                        name: '樱花',
+                        scientificName: 'Prunus serrulata',
+                        family: '蔷薇科',
+                        description: '樱花是蔷薇科樱属几种植物的统称，花每枝3到5朵，成伞状花序，花瓣先端缺刻，花色多为白色、粉红色。',
+                        isToxic: false,
+                        habitat: '喜阳光，温暖湿润气候',
+                        imageUrl: 'https://via.placeholder.com/300x200/E91E63/FFFFFF?text=樱花'
+                    },
+                    {
+                        name: '枫树',
+                        scientificName: 'Acer',
+                        family: '槭树科',
+                        description: '枫树是槭树科槭属树种的泛称，其中一些种类俗称为枫树。秋季叶片变红，极具观赏价值。',
+                        isToxic: false,
+                        habitat: '温带和热带地区',
+                        imageUrl: 'https://via.placeholder.com/300x200/FF9800/FFFFFF?text=枫树'
+                    }
+                ];
+                resolve(plants[Math.floor(Math.random() * plants.length)]);
+            } else {
+                const mountains = [
+                    {
+                        name: '黄山',
+                        altitude: '1864.8米',
+                        location: '安徽省黄山市',
+                        description: '黄山，古称黟山，位于安徽省黄山市境内，有"天下第一奇山"之称。以奇松、怪石、云海、温泉四绝著称。',
+                        difficulty: '中等',
+                        imageUrl: 'https://via.placeholder.com/300x200/2196F3/FFFFFF?text=黄山'
+                    },
+                    {
+                        name: '泰山',
+                        altitude: '1545米',
+                        location: '山东省泰安市',
+                        description: '泰山，又名岱山、岱宗、岱岳、东岳、泰岳，为五岳之一，有"五岳之首"、"天下第一山"之称。',
+                        difficulty: '中等',
+                        imageUrl: 'https://via.placeholder.com/300x200/795548/FFFFFF?text=泰山'
+                    },
+                    {
+                        name: '华山',
+                        altitude: '2154.9米',
+                        location: '陕西省华阴市',
+                        description: '华山，古称"西岳"，雅称"太华山"，为五岳之一，以险峻著称，有"奇险天下第一山"之说。',
+                        difficulty: '高',
+                        imageUrl: 'https://via.placeholder.com/300x200/607D8B/FFFFFF?text=华山'
+                    }
+                ];
+                resolve(mountains[Math.floor(Math.random() * mountains.length)]);
+            }
+        }, 2000); // 模拟2秒识别时间
+    });
+}
+
+// 导出全局函数供其他页面使用
+window.AppState = AppState;
+window.showToast = showToast;
+window.getCurrentLocation = getCurrentLocation;
+window.simulateIdentification = simulateIdentification;
+window.saveCollections = saveCollections;
+window.saveTracks = saveTracks;
+window.saveProfile = saveProfile;

@@ -1,0 +1,399 @@
+/* 实景识别页面特定样式 */
+
+.identification-page .header-right {
+    width: auto;
+}
+
+.identification-type-toggle {
+    display: flex;
+    background-color: #e8f5e9;
+    border-radius: 20px;
+    padding: 4px;
+}
+
+.type-btn {
+    padding: 6px 16px;
+    border: none;
+    background: none;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.type-btn.active {
+    background-color: #2e7d32;
+    color: white;
+}
+
+/* 识别引导 */
+.identification-guide {
+    text-align: center;
+    padding: 15px 0;
+    margin-bottom: 20px;
+}
+
+.guide-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #e8f5e9;
+    padding: 10px 20px;
+    border-radius: 30px;
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+.guide-text i {
+    font-size: 1.2rem;
+}
+
+/* 相机取景框 */
+.camera-view {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    max-height: 500px;
+    background-color: #000;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 摄像头视频流 */
+.camera-view video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 保持宽高比，覆盖整个区域 */
+    z-index: 1; /* 在取景框下面 */
+    transform: scaleX(-1); /* 镜像翻转，使预览更自然（如果是前置摄像头） */
+}
+
+.viewfinder {
+    position: relative;
+    width: 80%;
+    height: 70%;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    z-index: 2; /* 显示在视频上面 */
+}
+
+.viewfinder-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-color: #4caf50;
+    border-style: solid;
+}
+
+.corner.top-left {
+    top: -2px;
+    left: -2px;
+    border-width: 4px 0 0 4px;
+    border-top-left-radius: 10px;
+}
+
+.corner.top-right {
+    top: -2px;
+    right: -2px;
+    border-width: 4px 4px 0 0;
+    border-top-right-radius: 10px;
+}
+
+.corner.bottom-left {
+    bottom: -2px;
+    left: -2px;
+    border-width: 0 0 4px 4px;
+    border-bottom-left-radius: 10px;
+}
+
+.corner.bottom-right {
+    bottom: -2px;
+    right: -2px;
+    border-width: 0 4px 4px 0;
+    border-bottom-right-radius: 10px;
+}
+
+.viewfinder-text {
+    position: absolute;
+    bottom: -40px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.preview-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: none;
+    z-index: 3; /* 显示在最上面 */
+}
+
+/* 相机控制按钮 */
+.camera-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px 30px;
+    gap: 20px;
+}
+
+.control-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: #555;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.control-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.control-btn.primary {
+    background-color: #2e7d32;
+    color: white;
+    width: 70px;
+    height: 70px;
+    font-size: 1.8rem;
+    box-shadow: 0 6px 15px rgba(46, 125, 50, 0.4);
+}
+
+.control-btn.primary:hover {
+    background-color: #1b5e20;
+}
+
+/* 识别结果区域 */
+.identification-result {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    z-index: 100;
+    overflow-y: auto;
+    padding-bottom: 80px;
+}
+
+.result-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid #e0e0e0;
+    border-top: 5px solid #2e7d32;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+.result-content {
+    padding: 20px;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.result-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2e7d32;
+    margin-bottom: 5px;
+}
+
+.result-subtitle {
+    font-size: 1rem;
+    color: #666;
+}
+
+.result-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.result-action-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: #666;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.result-action-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.result-action-btn.active {
+    color: #ff9800;
+}
+
+.result-image {
+    width: 100%;
+    height: 250px;
+    background-color: #f5f5f5;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    background-size: cover;
+    background-position: center;
+}
+
+.result-details {
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-weight: 500;
+    color: #555;
+}
+
+.detail-value {
+    color: #333;
+    text-align: right;
+    max-width: 60%;
+}
+
+.result-description {
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 30px;
+}
+
+.result-footer {
+    display: flex;
+    gap: 15px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    background-color: white;
+    border-top: 1px solid #eaeaea;
+}
+
+.result-footer-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.result-footer-btn.primary {
+    background-color: #2e7d32;
+    color: white;
+}
+
+.result-footer-btn.primary:hover {
+    background-color: #1b5e20;
+}
+
+.result-footer-btn.secondary {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.result-footer-btn.secondary:hover {
+    background-color: #e0e0e0;
+}
+
+/* 弱网提示 */
+.network-warning {
+    text-align: center;
+    padding: 10px;
+    background-color: #fff3cd;
+    color: #856404;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 0.9rem;
+}
+
+/* 响应式调整 */
+@media (max-width: 400px) {
+    .camera-view {
+        height: 50vh;
+    }
+
+    .control-btn.primary {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+
+    .camera-controls {
+        padding: 0 20px 30px;
+        gap: 10px;
+    }
+}

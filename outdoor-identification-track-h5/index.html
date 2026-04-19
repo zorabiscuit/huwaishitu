@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>户外识途 - 户外实景识别与徒步轨迹记录</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 首页（核心入口） -->
+    <div class="container home-page" id="home-page">
+        <header class="header">
+            <div class="header-left">
+                <button class="btn-icon" id="btn-help">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+            <div class="header-center">
+                <h1 class="app-title">户外识途</h1>
+            </div>
+            <div class="header-right">
+                <!-- 预留空间 -->
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="app-slogan">
+                <p>户外识别+轨迹记录，一键搞定</p>
+            </div>
+
+            <div class="function-buttons">
+                <div class="func-btn" id="btn-identification">
+                    <div class="func-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="func-text">实景识别</div>
+                    <div class="func-desc">识别植物/山峰</div>
+                </div>
+
+                <div class="func-btn" id="btn-track">
+                    <div class="func-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="func-text">开始轨迹</div>
+                    <div class="func-desc">记录徒步轨迹</div>
+                </div>
+            </div>
+
+            <div class="offline-map-link">
+                <a href="#" id="btn-offline-map">
+                    <i class="fas fa-download"></i>
+                    <span>离线地图下载</span>
+                </a>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="index.html">
+                    <i class="fas fa-home"></i>
+                    <span>探索</span>
+                </a>
+                <a href="profile.html">
+                    <i class="fas fa-user"></i>
+                    <span>个人中心</span>
+                </a>
+            </div>
+        </footer>
+
+        <!-- 帮助弹窗 -->
+        <div class="modal" id="help-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>使用帮助</h3>
+                    <button class="btn-close" id="close-help-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="help-step">
+                        <div class="step-number">1</div>
+                        <div class="step-text">点击"实景识别"按钮，拍摄或上传植物/山峰照片进行识别</div>
+                    </div>
+                    <div class="help-step">
+                        <div class="step-number">2</div>
+                        <div class="step-text">点击"开始轨迹"按钮，开启GPS记录徒步路线和运动数据</div>
+                    </div>
+                    <div class="help-step">
+                        <div class="step-number">3</div>
+                        <div class="step-text">在个人中心查看历史轨迹和收藏的识别结果</div>
+                    </div>
+                    <div class="help-step">
+                        <div class="step-number">4</div>
+                        <div class="step-text">提前下载离线地图，确保无网络时正常使用</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

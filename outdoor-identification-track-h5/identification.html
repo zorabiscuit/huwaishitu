@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>实景识别 - 户外识途</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/identification.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container identification-page">
+        <header class="header">
+            <div class="header-left">
+                <button class="btn-icon btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+            <div class="header-center">
+                <h1 class="app-title">实景识别</h1>
+            </div>
+            <div class="header-right">
+                <div class="identification-type-toggle">
+                    <button class="type-btn active" data-type="plant">植物</button>
+                    <button class="type-btn" data-type="mountain">山峰</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- 识别引导 -->
+            <div class="identification-guide">
+                <div class="guide-text" id="guide-text">
+                    <i class="fas fa-leaf"></i>
+                    <span>对准植物拍摄，清晰识别</span>
+                </div>
+            </div>
+
+            <!-- 相机取景框 -->
+            <div class="camera-view" id="camera-view">
+                <!-- 摄像头视频流 -->
+                <video id="camera-video" autoplay playsinline style="display: none;"></video>
+                <div class="viewfinder">
+                    <div class="viewfinder-frame">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-left"></div>
+                        <div class="corner bottom-right"></div>
+                    </div>
+                    <div class="viewfinder-text" id="viewfinder-text">
+                        将识别对象放入框内
+                    </div>
+                </div>
+                <div class="preview-image" id="preview-image">
+                    <!-- 预览图片将显示在这里 -->
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="camera-controls">
+                <button class="control-btn" id="btn-gallery">
+                    <i class="fas fa-images"></i>
+                    <span>相册</span>
+                </button>
+                <button class="control-btn primary" id="btn-capture">
+                    <i class="fas fa-camera"></i>
+                </button>
+                <button class="control-btn" id="btn-flash">
+                    <i class="fas fa-bolt"></i>
+                    <span>闪光灯</span>
+                </button>
+            </div>
+
+            <!-- 识别结果 -->
+            <div class="identification-result" id="identification-result">
+                <div class="result-loading" id="result-loading">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text">识别中...</div>
+                </div>
+                <div class="result-content" id="result-content">
+                    <!-- 结果内容将通过JS动态生成 -->
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="index.html">
+                    <i class="fas fa-home"></i>
+                    <span>探索</span>
+                </a>
+                <a href="profile.html">
+                    <i class="fas fa-user"></i>
+                    <span>个人中心</span>
+                </a>
+            </div>
+        </footer>
+
+        <!-- 文件输入（隐藏） -->
+        <input type="file" id="file-input" accept="image/*" style="display: none;">
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/identification.js"></script>
+</body>
+</html>

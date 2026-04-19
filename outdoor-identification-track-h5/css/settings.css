@@ -1,0 +1,271 @@
+/* 设置页面特定样式 */
+
+.settings-page .main-content {
+    padding-top: 20px;
+    align-items: stretch !important; /* 覆盖居中效果，使子元素拉伸 */
+    justify-content: flex-start !important; /* 从顶部开始 */
+}
+
+/* 使模块宽度贴合页面宽度 */
+.settings-page .container {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.settings-page .header,
+.settings-page .footer {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+
+/* 设置模块容器 */
+.settings-modules {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding-bottom: 30px;
+    width: 100%; /* 确保容器宽度为100% */
+}
+
+/* 设置模块 */
+.module {
+    background-color: white;
+    border-radius: 15px;
+    padding: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    width: 100%; /* 确保模块宽度为100% */
+}
+
+/* 模块标题 */
+.module-header {
+    padding: 18px 20px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.module-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2e7d32;
+    margin: 0;
+}
+
+.module-header i {
+    font-size: 1.1rem;
+}
+
+
+/* 模块内容 */
+.module-content {
+    padding: 0 20px;
+}
+
+/* 设置列表 */
+.settings-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #eaeaea;
+    transition: background-color 0.3s;
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item:hover {
+    background-color: #f8f9fa;
+}
+
+.setting-item i:first-child {
+    width: 30px;
+    font-size: 1.2rem;
+    color: #666;
+}
+
+.setting-item span {
+    flex: 1;
+    font-size: 1rem;
+}
+
+.setting-item i:last-child {
+    color: #aaa;
+}
+
+/* 状态文本（更新状态、缓存大小） */
+.update-status, .cache-size {
+    font-size: 0.85rem;
+    color: #666;
+    margin-right: 5px;
+}
+
+.update-status {
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+.cache-size {
+    color: #ff9800;
+    font-weight: 500;
+}
+
+/* 退出登录模块特殊样式 */
+.logout-module {
+    /* margin-top: 10px; 移除额外的外边距，使用gap控制间距 */
+    border: 1px solid #ffcdd2;
+    background-color: #ffebee;
+}
+
+.logout-module .module-header {
+    background-color: #ffebee;
+    border-bottom: 1px solid #ffcdd2;
+}
+
+.logout-module .module-header h3 {
+    color: #d32f2f;
+}
+
+.logout-item {
+    color: #d32f2f !important;
+}
+
+.logout-item i:first-child {
+    color: #d32f2f !important;
+}
+
+.logout-item span {
+    color: #d32f2f !important;
+}
+
+.logout-item i:last-child {
+    color: #d32f2f !important;
+}
+
+.logout-item:hover {
+    background-color: #ffcdd2 !important;
+}
+
+/* 版本信息 */
+.version-info {
+    text-align: center;
+    padding: 25px 20px;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.version-info p {
+    margin-bottom: 5px;
+}
+
+.version-detail {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+
+
+/* 响应式调整 */
+@media (max-width: 400px) {
+    .settings-modules {
+        gap: 20px;
+    }
+
+    .module-header {
+        padding: 15px;
+    }
+
+    .module-content {
+        padding: 0 15px;
+    }
+
+    .setting-item {
+        padding: 12px 0;
+    }
+
+    /* 确保在小屏幕上模块也完全适应宽度 */
+    .settings-page .main-content {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+    .module {
+        background-color: #222;
+        color: #e0e0e0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .module-header {
+        background-color: #2a2a2a;
+        border-bottom-color: #333;
+    }
+
+    .module-header h3 {
+        color: #4caf50;
+    }
+
+    .setting-item {
+        color: #e0e0e0;
+        border-bottom-color: #333;
+    }
+
+    .setting-item:hover {
+        background-color: #333;
+    }
+
+    .setting-item i:first-child {
+        color: #aaa;
+    }
+
+    .setting-item i:last-child {
+        color: #666;
+    }
+
+    /* 状态文本深色模式 */
+    .update-status {
+        color: #4caf50;
+    }
+
+    .cache-size {
+        color: #ffb74d;
+    }
+
+    /* 退出登录模块深色模式 */
+    .logout-module {
+        border-color: #d32f2f;
+        background-color: #311b1b;
+    }
+
+    .logout-module .module-header {
+        background-color: #311b1b;
+        border-bottom-color: #d32f2f;
+    }
+
+    .logout-module .module-header h3 {
+        color: #ff5252;
+    }
+
+    .logout-item:hover {
+        background-color: #452424 !important;
+    }
+
+    /* 版本信息深色模式 */
+    .version-info {
+        color: #aaa;
+    }
+}

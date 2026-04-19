@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>轨迹记录 - 户外识途</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/track.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 引入高德地图API -->
+    <script src="https://webapi.amap.com/maps?v=2.0&key=843f715e562122e1e8047be0da45c319"></script>
+    <script src="https://webapi.amap.com/ui/1.1/main.js"></script>
+</head>
+<body>
+    <div class="container track-page">
+        <header class="header">
+            <div class="header-left">
+                <button class="btn-icon btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+            <div class="header-center">
+                <h1 class="app-title">轨迹记录</h1>
+            </div>
+            <div class="header-right">
+                <div class="track-status" id="track-status">
+                    <i class="fas fa-circle status-icon" id="status-icon"></i>
+                    <span id="status-text">准备中</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- GPS提示 -->
+            <div class="gps-prompt" id="gps-prompt">
+                <i class="fas fa-location-dot"></i>
+                <span>请开启GPS，开始轨迹记录</span>
+            </div>
+
+            <!-- 地图容器 -->
+            <div class="map-container">
+                <div id="map"></div>
+                <div class="map-controls">
+                    <button class="map-control-btn" id="btn-zoom-in">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="map-control-btn" id="btn-zoom-out">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button class="map-control-btn" id="btn-locate">
+                        <i class="fas fa-location-arrow"></i>
+                    </button>
+                    <button class="map-control-btn" id="btn-map-type">
+                        <i class="fas fa-layer-group"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 数据面板 -->
+            <div class="data-panel" id="data-panel">
+                <div class="data-item">
+                    <div class="data-label">里程</div>
+                    <div class="data-value" id="distance">0.00</div>
+                    <div class="data-unit">km</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">海拔</div>
+                    <div class="data-value" id="altitude">0</div>
+                    <div class="data-unit">m</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">爬升</div>
+                    <div class="data-value" id="elevation-gain">0</div>
+                    <div class="data-unit">m</div>
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="track-controls">
+                <button class="track-control-btn" id="btn-checkin" title="打卡">
+                    <i class="fas fa-camera"></i>
+                </button>
+                <div class="start-button-container">
+                    <button class="track-control-btn primary" id="btn-start-pause" title="开始/暂停">
+                        <i class="fas fa-play" id="start-pause-icon"></i>
+                    </button>
+                    <div class="duration-display">
+                        <div class="duration-label">时长</div>
+                        <div class="duration-value" id="duration">00:00</div>
+                    </div>
+                </div>
+                <button class="track-control-btn" id="btn-end" title="结束">
+                    <i class="fas fa-stop"></i>
+                </button>
+            </div>
+
+            <!-- 轨迹详情（隐藏） -->
+            <div class="track-detail" id="track-detail">
+                <div class="detail-header">
+                    <h2>轨迹详情</h2>
+                    <button class="btn-icon" id="btn-close-detail">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="detail-map" id="detail-map"></div>
+                <div class="detail-data">
+                    <div class="detail-data-item">
+                        <div class="detail-label">轨迹名称</div>
+                        <div class="detail-value">
+                            <input type="text" id="track-name" value="我的徒步轨迹" placeholder="输入轨迹名称">
+                        </div>
+                    </div>
+                    <div class="detail-data-item">
+                        <div class="detail-label">总里程</div>
+                        <div class="detail-value" id="detail-distance">0.00 km</div>
+                    </div>
+                    <div class="detail-data-item">
+                        <div class="detail-label">总时长</div>
+                        <div class="detail-value" id="detail-duration">00:00:00</div>
+                    </div>
+                    <div class="detail-data-item">
+                        <div class="detail-label">平均配速</div>
+                        <div class="detail-value" id="detail-pace">--:-- /km</div>
+                    </div>
+                    <div class="detail-data-item">
+                        <div class="detail-label">最高海拔</div>
+                        <div class="detail-value" id="detail-max-altitude">0 m</div>
+                    </div>
+                    <div class="detail-data-item">
+                        <div class="detail-label">累计爬升</div>
+                        <div class="detail-value" id="detail-elevation-gain">0 m</div>
+                    </div>
+                </div>
+                <div class="detail-actions">
+                    <button class="detail-action-btn secondary" id="btn-discard">
+                        放弃
+                    </button>
+                    <button class="detail-action-btn primary" id="btn-save-track">
+                        保存轨迹
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="index.html">
+                    <i class="fas fa-home"></i>
+                    <span>探索</span>
+                </a>
+                <a href="profile.html">
+                    <i class="fas fa-user"></i>
+                    <span>个人中心</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/track.js"></script>
+</body>
+</html>

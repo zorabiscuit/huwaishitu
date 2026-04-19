@@ -1,0 +1,293 @@
+// 实景识别模块
+document.addEventListener('DOMContentLoaded', function() {
+    initializeIdentificationPage();
+});
+
+function initializeIdentificationPage() {
+    // 元素引用
+    const typeButtons = document.querySelectorAll('.type-btn');
+    const guideText = document.getElementById('guide-text');
+    const viewfinderText = document.getElementById('viewfinder-text');
+    const btnCapture = document.getElementById('btn-capture');
+    const btnGallery = document.getElementById('btn-gallery');
+    const btnFlash = document.getElementById('btn-flash');
+    const fileInput = document.getElementById('file-input');
+    const cameraView = document.getElementById('camera-view');
+    const previewImage = document.getElementById('preview-image');
+    const identificationResult = document.getElementById('identification-result');
+    const resultLoading = document.getElementById('result-loading');
+    const resultContent = document.getElementById('result-content');
+
+    let currentType = 'plant';
+    let isFlashOn = false;
+    let currentImage = null;
+
+    // 切换识别类型
+    typeButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            typeButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            currentType = this.dataset.type;
+
+            // 更新引导文本
+            if (currentType === 'plant') {
+                guideText.innerHTML = '<i class="fas fa-leaf"></i><span>对准植物拍摄，清晰识别</span>';
+                viewfinderText.textContent = '将植物放入框内';
+            } else {
+                guideText.innerHTML = '<i class="fas fa-mountain"></i><span>对准山体拍摄，结合定位更精准</span>';
+                viewfinderText.textContent = '将山峰放入框内';
+            }
+        });
+    });
+
+    // 拍照按钮
+    btnCapture.addEventListener('click', function() {
+        captureImage();
+    });
+
+    // 相册按钮
+    btnGallery.addEventListener('click', function() {
+        fileInput.click();
+    });
+
+    // 文件选择
+    fileInput.addEventListener('change', function(e) {
+        if (e.target.files && e.target.files[0]) {
+            const file = e.target.files[0];
+            processImageFile(file);
+        }
+    });
+
+    // 闪光灯按钮
+    btnFlash.addEventListener('click', function() {
+        isFlashOn = !isFlashOn;
+        if (isFlashOn) {
+            btnFlash.innerHTML = '<i class="fas fa-bolt"></i><span>关闭</span>';
+            btnFlash.style.color = '#ff9800';
+        } else {
+            btnFlash.innerHTML = '<i class="fas fa-bolt"></i><span>闪光灯</span>';
+            btnFlash.style.color = '';
+        }
+    });
+
+    // 返回按钮
+    document.querySelector('.btn-back').addEventListener('click', function() {
+        window.location.href = 'index.html';
+    });
+
+    // 模拟拍照
+    function captureImage() {
+        // 模拟拍照效果
+        cameraView.style.backgroundColor = '#fff';
+        setTimeout(() => {
+            cameraView.style.backgroundColor = '#000';
+
+            // 使用模拟图片
+            const imageUrl = currentType === 'plant'
+                ? 'https://via.placeholder.com/600x400/4CAF50/FFFFFF?text=植物样本'
+                : 'https://via.placeholder.com/600x400/795548/FFFFFF?text=山峰样本';
+
+            previewImage.style.backgroundImage = `url("${imageUrl}")`;
+            previewImage.style.display = 'block';
+
+            // 开始识别
+            setTimeout(() => {
+                startIdentification(imageUrl);
+            }, 500);
+        }, 200);
+    }
+
+    // 处理图片文件
+    function processImageFile(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            previewImage.style.backgroundImage = `url("${e.target.result}")`;
+            previewImage.style.display = 'block';
+
+            // 开始识别
+            setTimeout(() => {
+                startIdentification(e.target.result);
+            }, 500);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // 开始识别
+    function startIdentification(imageSrc) {
+        // 显示识别结果区域
+        identificationResult.style.display = 'block';
+        resultLoading.style.display = 'flex';
+        resultContent.style.display = 'none';
+
+        // 模拟识别过程
+        setTimeout(() => {
+            // 获取模拟识别结果
+            simulateIdentification(null, currentType).then(result => {
+                displayIdentificationResult(result, imageSrc);
+            });
+        }, 2000);
+    }
+
+    // 显示识别结果
+    function displayIdentificationResult(result, imageSrc) {
+        resultLoading.style.display = 'none';
+        resultContent.style.display = 'block';
+
+        // 检查是否已收藏
+        const isCollected = AppState.collections.some(item =>
+            item.name === result.name && item.type === currentType
+        );
+
+        // 构建结果HTML
+        resultContent.innerHTML = `
+            <div class="result-header">
+                <div>
+                    <div class="result-title">${result.name}</div>
+                    <div class="result-subtitle">${currentType === 'plant' ? result.scientificName : result.altitude}</div>
+                </div>
+                <div class="result-actions">
+                    <button class="result-action-btn ${isCollected ? 'active' : ''}" id="btn-collect">
+                        <i class="fas fa-star"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="result-image" style="background-image: url('${imageSrc}')"></div>
+            <div class="result-details">
+                ${currentType === 'plant' ? `
+                    <div class="detail-item">
+                        <div class="detail-label">科属</div>
+                        <div class="detail-value">${result.family}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">是否有毒</div>
+                        <div class="detail-value">${result.isToxic ? '是' : '否'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">生长环境</div>
+                        <div class="detail-value">${result.habitat}</div>
+                    </div>
+                ` : `
+                    <div class="detail-item">
+                        <div class="detail-label">海拔</div>
+                        <div class="detail-value">${result.altitude}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">位置</div>
+                        <div class="detail-value">${result.location}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">难度</div>
+                        <div class="detail-value">${result.difficulty}</div>
+                    </div>
+                `}
+            </div>
+            <div class="result-description">
+                ${result.description}
+            </div>
+            <div class="result-footer">
+                <button class="result-footer-btn secondary" id="btn-back-to-camera">
+                    重新识别
+                </button>
+                <button class="result-footer-btn primary" id="btn-save-result">
+                    保存结果
+                </button>
+            </div>
+        `;
+
+        // 添加结果页面的交互
+        const btnCollect = document.getElementById('btn-collect');
+        const btnBackToCamera = document.getElementById('btn-back-to-camera');
+        const btnSaveResult = document.getElementById('btn-save-result');
+
+        // 收藏按钮
+        btnCollect.addEventListener('click', function() {
+            toggleCollection(result, imageSrc);
+            this.classList.toggle('active');
+        });
+
+        // 重新识别按钮
+        btnBackToCamera.addEventListener('click', function() {
+            identificationResult.style.display = 'none';
+            previewImage.style.display = 'none';
+        });
+
+        // 保存结果按钮
+        btnSaveResult.addEventListener('click', function() {
+            saveIdentificationResult(result, imageSrc);
+            showToast('识别结果已保存到个人中心');
+            identificationResult.style.display = 'none';
+            previewImage.style.display = 'none';
+        });
+    }
+
+    // 切换收藏状态
+    function toggleCollection(result, imageSrc) {
+        const existingIndex = AppState.collections.findIndex(item =>
+            item.name === result.name && item.type === currentType
+        );
+
+        if (existingIndex >= 0) {
+            // 取消收藏
+            AppState.collections.splice(existingIndex, 1);
+            showToast('已取消收藏');
+        } else {
+            // 添加收藏
+            const collectionItem = {
+                id: Date.now(),
+                type: currentType,
+                name: result.name,
+                scientificName: currentType === 'plant' ? result.scientificName : '',
+                description: result.description,
+                imageUrl: imageSrc,
+                date: new Date().toISOString().split('T')[0],
+                ...(currentType === 'plant' ? {
+                    family: result.family,
+                    isToxic: result.isToxic,
+                    habitat: result.habitat
+                } : {
+                    altitude: result.altitude,
+                    location: result.location,
+                    difficulty: result.difficulty
+                })
+            };
+
+            AppState.collections.push(collectionItem);
+            showToast('已添加到收藏');
+        }
+
+        saveCollections();
+    }
+
+    // 保存识别结果
+    function saveIdentificationResult(result, imageSrc) {
+        // 这里可以添加将结果保存到轨迹或其他地方的逻辑
+        // 目前仅收藏
+        const existingIndex = AppState.collections.findIndex(item =>
+            item.name === result.name && item.type === currentType
+        );
+
+        if (existingIndex === -1) {
+            const collectionItem = {
+                id: Date.now(),
+                type: currentType,
+                name: result.name,
+                scientificName: currentType === 'plant' ? result.scientificName : '',
+                description: result.description,
+                imageUrl: imageSrc,
+                date: new Date().toISOString().split('T')[0],
+                ...(currentType === 'plant' ? {
+                    family: result.family,
+                    isToxic: result.isToxic,
+                    habitat: result.habitat
+                } : {
+                    altitude: result.altitude,
+                    location: result.location,
+                    difficulty: result.difficulty
+                })
+            };
+
+            AppState.collections.push(collectionItem);
+            saveCollections();
+        }
+    }
+}

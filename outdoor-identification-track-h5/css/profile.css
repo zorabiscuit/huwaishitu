@@ -1,0 +1,723 @@
+/* 个人中心页面特定样式 */
+
+.profile-page .main-content {
+    padding-top: 20px;
+}
+
+/* 用户信息 */
+.user-info {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+    border-radius: 0;
+    margin: 0 -16px 25px;
+    color: white;
+    position: relative;
+    width: calc(100% + 32px);
+}
+
+.user-avatar {
+    position: relative;
+    margin-right: 20px;
+}
+
+.user-avatar img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    object-fit: cover;
+}
+
+.avatar-edit {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 30px;
+    height: 30px;
+    background-color: #ff9800;
+    border: 2px solid white;
+    border-radius: 50%;
+    color: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-details {
+    flex: 1;
+}
+
+.user-details h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.user-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.user-stats span {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.user-stats strong {
+    font-size: 1.1rem;
+    margin-left: 5px;
+}
+
+.btn-edit-profile {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-edit-profile:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* 功能模块 */
+.profile-modules {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding-bottom: 30px;
+}
+
+.module {
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.module-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2e7d32;
+}
+
+.module-header a {
+    color: #2e7d32;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.module-header a:hover {
+    text-decoration: underline;
+}
+
+/* 收藏标签 */
+.collection-tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.tab-btn {
+    padding: 6px 12px;
+    border: none;
+    background-color: #f0f0f0;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.tab-btn.active {
+    background-color: #2e7d32;
+    color: white;
+}
+
+/* 轨迹列表 */
+.tracks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.track-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.track-item:hover {
+    background-color: #f0f0f0;
+}
+
+.track-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.track-info {
+    flex: 1;
+}
+
+.track-name {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.track-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: #666;
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+.track-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.track-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.track-action-btn {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.track-action-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* 收藏列表 */
+.collections-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.collection-item {
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.collection-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.collection-image {
+    width: 100%;
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.collection-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.3) 70%);
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 10px;
+}
+
+.collection-type-badge {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(5px);
+}
+
+.collection-type-badge.plant {
+    color: #2e7d32;
+}
+
+.collection-type-badge.mountain {
+    color: #5d4037;
+}
+
+.collection-info {
+    padding: 15px;
+}
+
+.collection-name {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.collection-type {
+    font-size: 0.8rem;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.collection-type.plant {
+    color: #4caf50;
+}
+
+.collection-type.mountain {
+    color: #795548;
+}
+
+.collection-scientific-name {
+    font-size: 0.8rem;
+    color: #666;
+    font-style: italic;
+    margin-bottom: 3px;
+}
+
+.collection-altitude {
+    font-size: 0.8rem;
+    color: #795548;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 3px;
+}
+
+.collection-date {
+    font-size: 0.75rem;
+    color: #999;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+/* 离线地图 */
+.offline-maps-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.offline-map-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+}
+
+.map-name {
+    font-weight: 500;
+    color: #333;
+}
+
+.map-size {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.map-status {
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.map-status.downloaded {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.map-status.not-downloaded {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* 设置列表 */
+.settings-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #eaeaea;
+    transition: background-color 0.3s;
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item:hover {
+    background-color: #f8f9fa;
+}
+
+.setting-item i:first-child {
+    width: 30px;
+    font-size: 1.2rem;
+    color: #666;
+}
+
+.setting-item span {
+    flex: 1;
+    font-size: 1rem;
+}
+
+.setting-item i:last-child {
+    color: #aaa;
+}
+
+/* 空状态 */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.empty-action {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #2e7d32;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.empty-action:hover {
+    background-color: #1b5e20;
+}
+
+/* 编辑资料模态框 */
+#edit-profile-modal .modal-content {
+    max-width: 400px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input[type="text"]:focus {
+    outline: none;
+    border-color: #2e7d32;
+}
+
+.avatar-options {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.avatar-option {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.avatar-option.active {
+    border-color: #2e7d32;
+}
+
+.avatar-option img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 头像上传样式 */
+.avatar-upload-section {
+    margin-top: 20px;
+    border-top: 1px solid #eaeaea;
+    padding-top: 20px;
+}
+
+.upload-header {
+    margin-bottom: 12px;
+    font-weight: 500;
+    color: #555;
+}
+
+.upload-preview {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background-color: #f8f9fa;
+    border: 2px dashed #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+
+.upload-preview:hover {
+    border-color: #2e7d32;
+    background-color: #f0f0f0;
+}
+
+.preview-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #999;
+}
+
+.preview-placeholder i {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.preview-placeholder span {
+    font-size: 0.85rem;
+}
+
+#uploaded-avatar-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.upload-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.upload-btn {
+    padding: 8px 16px;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.upload-btn:hover {
+    background-color: #1b5e20;
+}
+
+.upload-btn.secondary {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.upload-btn.secondary:hover {
+    background-color: #e0e0e0;
+}
+
+.upload-hint {
+    text-align: center;
+    color: #888;
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.form-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.form-btn.primary {
+    background-color: #2e7d32;
+    color: white;
+}
+
+.form-btn.primary:hover {
+    background-color: #1b5e20;
+}
+
+.form-btn.secondary {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.form-btn.secondary:hover {
+    background-color: #e0e0e0;
+}
+
+/* 退出登录按钮 */
+.logout-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: none;
+    color: #d32f2f;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.logout-btn:hover {
+    background-color: #ffebee;
+}
+
+.logout-btn i {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+/* 响应式调整 */
+@media (max-width: 400px) {
+    .user-info {
+        padding: 15px;
+        margin: 0 -12px 25px;
+        width: calc(100% + 24px);
+        border-radius: 0;
+    }
+
+    .user-avatar img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .collections-list {
+        grid-template-columns: 1fr;
+    }
+
+    .collection-image {
+        height: 120px;
+    }
+
+    .module {
+        padding: 15px;
+    }
+
+    .track-image {
+        width: 50px;
+        height: 50px;
+        margin-right: 10px;
+    }
+
+    .track-meta {
+        gap: 8px;
+        font-size: 0.75rem;
+    }
+
+    .track-meta span {
+        gap: 3px;
+    }
+
+    .track-name {
+        font-size: 0.9rem;
+    }
+}
+
+@media (min-width: 450px) {
+    .collections-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

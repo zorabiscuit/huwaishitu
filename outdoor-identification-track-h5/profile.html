@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>个人中心 - 户外识途</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container profile-page">
+        <header class="header">
+            <div class="header-left">
+                <button class="btn-icon btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+            <div class="header-center">
+                <h1 class="app-title">个人中心</h1>
+            </div>
+            <div class="header-right">
+                <a href="settings.html" class="btn-icon" id="btn-settings">
+                    <i class="fas fa-cog"></i>
+                </a>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- 用户信息 -->
+            <div class="user-info">
+                <div class="user-avatar">
+                    <img src="https://via.placeholder.com/80/2e7d32/FFFFFF?text=户外" alt="用户头像" id="user-avatar">
+                    <button class="avatar-edit" id="btn-edit-avatar">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+                <div class="user-details">
+                    <h2 id="user-name">户外爱好者</h2>
+                    <p class="user-stats">
+                        <span>轨迹 <strong id="tracks-count">0</strong></span>
+                        <span>收藏 <strong id="collections-count">0</strong></span>
+                    </p>
+                </div>
+                <button class="btn-edit-profile" id="btn-edit-profile">
+                    <i class="fas fa-edit"></i>
+                </button>
+            </div>
+
+            <!-- 功能模块 -->
+            <div class="profile-modules">
+                <!-- 我的轨迹 -->
+                <div class="module">
+                    <div class="module-header">
+                        <h3><i class="fas fa-map-marked-alt"></i> 我的轨迹</h3>
+                        <a href="#" id="btn-view-all-tracks">查看全部</a>
+                    </div>
+                    <div class="module-content" id="tracks-list">
+                        <!-- 轨迹列表将通过JS动态生成 -->
+                        <div class="empty-state">
+                            <i class="fas fa-route"></i>
+                            <p>暂无轨迹记录</p>
+                            <a href="track.html" class="empty-action">开始记录轨迹</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 我的收藏 -->
+                <div class="module">
+                    <div class="module-header">
+                        <h3><i class="fas fa-star"></i> 我的收藏</h3>
+                        <div class="collection-tabs">
+                            <button class="tab-btn active" data-type="all">全部</button>
+                            <button class="tab-btn" data-type="plant">植物</button>
+                            <button class="tab-btn" data-type="mountain">山峰</button>
+                        </div>
+                    </div>
+                    <div class="module-content" id="collections-list">
+                        <!-- 收藏列表将通过JS动态生成 -->
+                        <div class="empty-state">
+                            <i class="fas fa-star"></i>
+                            <p>暂无收藏内容</p>
+                            <a href="identification.html" class="empty-action">开始识别收藏</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 离线地图 -->
+                <div class="module">
+                    <div class="module-header">
+                        <h3><i class="fas fa-download"></i> 离线地图</h3>
+                        <a href="#" id="btn-manage-offline-maps">管理</a>
+                    </div>
+                    <div class="module-content">
+                        <div class="offline-maps-info">
+                            <div class="offline-map-item">
+                                <div class="map-name">西湖区域</div>
+                                <div class="map-size">45 MB</div>
+                                <div class="map-status downloaded">已下载</div>
+                            </div>
+                            <div class="offline-map-item">
+                                <div class="map-name">黄山区域</div>
+                                <div class="map-size">120 MB</div>
+                                <div class="map-status not-downloaded">未下载</div>
+                            </div>
+                            <div class="offline-map-item">
+                                <div class="map-name">泰山区域</div>
+                                <div class="map-size">95 MB</div>
+                                <div class="map-status not-downloaded">未下载</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="index.html">
+                    <i class="fas fa-home"></i>
+                    <span>探索</span>
+                </a>
+                <a href="profile.html">
+                    <i class="fas fa-user"></i>
+                    <span>个人中心</span>
+                </a>
+            </div>
+        </footer>
+
+        <!-- 编辑资料模态框 -->
+        <div class="modal" id="edit-profile-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>编辑资料</h3>
+                    <button class="btn-close" id="close-edit-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="edit-name">用户名</label>
+                        <input type="text" id="edit-name" value="户外爱好者">
+                    </div>
+                    <div class="form-group">
+                        <label>头像</label>
+                        <div class="avatar-options">
+                            <div class="avatar-option active" data-avatar="default">
+                                <img src="https://via.placeholder.com/60/2e7d32/FFFFFF?text=户外" alt="默认头像">
+                            </div>
+                            <div class="avatar-option" data-avatar="hiker">
+                                <img src="https://via.placeholder.com/60/2196F3/FFFFFF?text=徒步" alt="徒步者">
+                            </div>
+                            <div class="avatar-option" data-avatar="mountain">
+                                <img src="https://via.placeholder.com/60/795548/FFFFFF?text=山峰" alt="山峰">
+                            </div>
+                            <div class="avatar-option" data-avatar="plant">
+                                <img src="https://via.placeholder.com/60/4CAF50/FFFFFF?text=植物" alt="植物">
+                            </div>
+                        </div>
+                        <div class="avatar-upload-section">
+                            <div class="upload-header">
+                                <span>或上传自定义头像</span>
+                            </div>
+                            <div class="upload-preview" id="upload-preview">
+                                <div class="preview-placeholder">
+                                    <i class="fas fa-camera"></i>
+                                    <span>点击选择图片</span>
+                                </div>
+                                <img id="uploaded-avatar-preview" style="display: none;">
+                            </div>
+                            <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                            <div class="upload-actions">
+                                <button type="button" class="upload-btn" id="btn-select-avatar">选择图片</button>
+                                <button type="button" class="upload-btn secondary" id="btn-clear-upload" style="display: none;">清除</button>
+                            </div>
+                            <div class="upload-hint">
+                                <small>支持 JPG、PNG 格式，建议尺寸 200×200 像素</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="form-btn secondary" id="btn-cancel-edit">取消</button>
+                        <button type="button" class="form-btn primary" id="btn-save-profile">保存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百度API密钥测试</title>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .test-button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .test-button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+        .success {
+            color: #4CAF50;
+        }
+        .error {
+            color: #f44336;
+        }
+        .loading {
+            color: #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <h1>百度AI API密钥测试</h1>
+
+    <div class="test-section">
+        <h2>测试信息</h2>
+        <p><strong>提供的密钥:</strong> wGa4o8x8sXZcI7GInK55hM0g</p>
+        <p><strong>密钥长度:</strong> 24字符</p>
+        <p><strong>测试类型:</strong> 作为Access Token直接使用</p>
+    </div>
+
+    <div class="test-section">
+        <h2>测试1: 通用物体识别API</h2>
+        <p>使用测试图片（base64编码的小图片）调用通用物体识别API</p>
+        <button class="test-button" id="btn-test-general">测试通用识别</button>
+        <div id="result-general" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>测试2: 植物识别API</h2>
+        <p>调用植物识别API（需要有效的植物图片）</p>
+        <button class="test-button" id="btn-test-plant">测试植物识别</button>
+        <div id="result-plant" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>测试3: 获取Access Token</h2>
+        <p>如果直接作为Access Token失败，尝试作为API Key获取Access Token（需要Secret Key）</p>
+        <div>
+            <label for="secret-key">Secret Key（可选）:</label>
+            <input type="text" id="secret-key" style="width: 300px; padding: 5px; margin: 0 10px;">
+            <button class="test-button" id="btn-get-token">获取Access Token</button>
+        </div>
+        <div id="result-token" class="result"></div>
+    </div>
+
+    <script>
+        const accessToken = 'wGa4o8x8sXZcI7GInK55hM0g';
+
+        // 一个小的base64测试图片（1x1像素的红色点）
+        const testImageBase64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==';
+
+        function setResult(elementId, message, isSuccess = true) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = 'result ' + (isSuccess ? 'success' : 'error');
+        }
+
+        function setLoading(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message + '...';
+            element.className = 'result loading';
+        }
+
+        // 测试通用物体识别
+        document.getElementById('btn-test-general').addEventListener('click', function() {
+            const resultElement = 'result-general';
+            setLoading(resultElement, '正在调用通用物体识别API');
+
+            // 移除base64头部
+            const base64Data = testImageBase64.replace(/^data:image\/\w+;base64,/, '');
+
+            // 调用百度通用物体识别API
+            fetch(`https://aip.baidubce.com/rest/2.0/image-classify/v2/advanced_general?access_token=${accessToken}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({
+                    image: base64Data
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('API响应:', data);
+
+                if (data.error_code) {
+                    // API返回错误
+                    setResult(resultElement, `API错误: ${data.error_msg} (错误码: ${data.error_code})\n\n完整响应:\n${JSON.stringify(data, null, 2)}`, false);
+
+                    // 检查是否是token相关错误
+                    if (data.error_code === 110 || data.error_code === 111) {
+                        setResult(resultElement, `Access Token无效或已过期。错误码: ${data.error_code}, 错误信息: ${data.error_msg}\n\n可能需要使用API Key和Secret Key获取新的Access Token。`, false);
+                    }
+                } else {
+                    // API调用成功
+                    setResult(resultElement, `API调用成功！\n\n响应摘要:\n- 识别结果数量: ${data.result?.length || 0}\n- 请求ID: ${data.log_id}\n\n完整响应:\n${JSON.stringify(data, null, 2)}`);
+                }
+            })
+            .catch(error => {
+                console.error('请求失败:', error);
+                setResult(resultElement, `请求失败: ${error.message}\n\n可能的原因:\n1. 网络连接问题\n2. CORS限制（需要在服务器环境运行）\n3. API端点不可用`, false);
+            });
+        });
+
+        // 测试植物识别
+        document.getElementById('btn-test-plant').addEventListener('click', function() {
+            const resultElement = 'result-plant';
+            setLoading(resultElement, '正在调用植物识别API');
+
+            // 使用同样的测试图片
+            const base64Data = testImageBase64.replace(/^data:image\/\w+;base64,/, '');
+
+            // 调用百度植物识别API
+            fetch(`https://aip.baidubce.com/rest/2.0/image-classify/v1/plant?access_token=${accessToken}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({
+                    image: base64Data,
+                    baike_num: 1
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('植物识别API响应:', data);
+
+                if (data.error_code) {
+                    setResult(resultElement, `植物识别API错误: ${data.error_msg} (错误码: ${data.error_code})`, false);
+                } else {
+                    setResult(resultElement, `植物识别API调用成功！\n\n响应摘要:\n- 识别结果数量: ${data.result?.length || 0}\n- 请求ID: ${data.log_id}\n\n完整响应:\n${JSON.stringify(data, null, 2)}`);
+                }
+            })
+            .catch(error => {
+                console.error('植物识别请求失败:', error);
+                setResult(resultElement, `植物识别请求失败: ${error.message}`, false);
+            });
+        });
+
+        // 获取Access Token（如果需要）
+        document.getElementById('btn-get-token').addEventListener('click', function() {
+            const secretKey = document.getElementById('secret-key').value;
+            const resultElement = 'result-token';
+
+            if (!secretKey) {
+                setResult(resultElement, '请先输入Secret Key', false);
+                return;
+            }
+
+            setLoading(resultElement, '正在获取Access Token');
+
+            // 假设提供的密钥是API Key，使用它和Secret Key获取Access Token
+            const apiKey = accessToken; // 使用提供的密钥作为API Key
+
+            fetch(`https://aip.baidubce.com/oauth/2.0/token?grant_type=client_credentials&client_id=${apiKey}&client_secret=${secretKey}`, {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Token响应:', data);
+
+                if (data.error) {
+                    setResult(resultElement, `获取Access Token失败: ${data.error_description} (错误: ${data.error})`, false);
+                } else if (data.access_token) {
+                    setResult(resultElement, `成功获取Access Token！\n\nToken信息:\n- Access Token: ${data.access_token}\n- 有效期: ${data.expires_in}秒\n- 范围: ${data.scope}\n\n请保存此Access Token用于API调用。`, true);
+                } else {
+                    setResult(resultElement, `未知响应格式: ${JSON.stringify(data, null, 2)}`, false);
+                }
+            })
+            .catch(error => {
+                console.error('Token请求失败:', error);
+                setResult(resultElement, `Token请求失败: ${error.message}`, false);
+            });
+        });
+
+        console.log('测试页面加载完成。提供的密钥:', accessToken);
+    </script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+/* 轨迹记录页面特定样式 */
+
+.track-page .header-right {
+    width: auto;
+}
+
+.track-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background-color: #f0f0f0;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.status-icon {
+    color: #aaa;
+    font-size: 0.7rem;
+}
+
+.status-icon.active {
+    color: #4caf50;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* GPS提示 */
+.gps-prompt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    background-color: #e3f2fd;
+    border-radius: 10px;
+    margin: 15px 0;
+    color: #1976d2;
+    font-weight: 500;
+}
+
+.gps-prompt i {
+    font-size: 1.2rem;
+}
+
+/* 地图容器 */
+.map-container {
+    position: relative;
+    width: 100%;
+    height: 50vh;
+    min-height: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+.map-controls {
+    position: absolute;
+    bottom: 20px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.map-control-btn {
+    width: 45px;
+    height: 45px;
+    background-color: white;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    font-size: 1.2rem;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.map-control-btn:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.05);
+}
+
+/* 数据面板 */
+.data-panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.data-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.data-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.data-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2e7d32;
+    line-height: 1;
+}
+
+.data-unit {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* 轨迹控制按钮 */
+.track-controls {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    padding: 0 10px 30px;
+}
+
+.track-control-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #555;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+    width: 60px;
+    height: 60px;
+}
+
+.track-control-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.track-control-btn.primary {
+    background-color: #2e7d32;
+    color: white;
+    width: 80px;
+    height: 80px;
+    font-size: 2rem;
+    box-shadow: 0 6px 15px rgba(46, 125, 50, 0.4);
+    margin-bottom: 10px; /* 为时长显示留出空间 */
+}
+
+.track-control-btn.primary:hover {
+    background-color: #1b5e20;
+    transform: scale(1.05);
+}
+
+/* 轨迹详情 */
+.track-detail {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    z-index: 1000;
+    overflow-y: auto;
+    padding-bottom: 100px;
+    touch-action: pan-y; /* 防止地图上的缩放手势 */
+}
+
+/* 限制模态框内容的最大宽度，保持与页面一致 */
+.track-detail .detail-header,
+.track-detail .detail-map,
+.track-detail .detail-data,
+.track-detail .detail-actions {
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.track-detail .detail-header {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    left: 0;
+    right: 0;
+    position: relative;
+}
+
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #2e7d32;
+    color: white;
+}
+
+.detail-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.detail-map {
+    width: 100%;
+    height: 250px;
+    background-color: #f5f5f5;
+}
+
+.detail-data {
+    padding: 20px;
+}
+
+.detail-data-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.detail-data-item:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-weight: 500;
+    color: #555;
+    font-size: 1rem;
+}
+
+.detail-value {
+    color: #333;
+    font-size: 1rem;
+}
+
+.detail-value input {
+    width: 200px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    text-align: right;
+}
+
+.detail-value input:focus {
+    outline: none;
+    border-color: #2e7d32;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 15px;
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 450px;
+    padding: 15px;
+    background-color: white;
+    border-top: 1px solid #eaeaea;
+    box-sizing: border-box;
+}
+
+.detail-action-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.detail-action-btn.primary {
+    background-color: #2e7d32;
+    color: white;
+}
+
+.detail-action-btn.primary:hover {
+    background-color: #1b5e20;
+}
+
+.detail-action-btn.secondary {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.detail-action-btn.secondary:hover {
+    background-color: #e0e0e0;
+}
+
+/* 省电模式提示 */
+.power-saving-notice {
+    text-align: center;
+    padding: 10px;
+    background-color: #fff3cd;
+    color: #856404;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 0.9rem;
+}
+
+/* 定位失败提示 */
+.location-error {
+    text-align: center;
+    padding: 10px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 0.9rem;
+}
+
+/* 响应式调整 */
+@media (max-width: 400px) {
+    .map-container {
+        height: 45vh;
+    }
+
+    .data-value {
+        font-size: 1.7rem;
+    }
+
+    .track-control-btn.primary {
+        width: 70px;
+        height: 70px;
+        font-size: 1.6rem;
+    }
+
+    .data-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 450px) {
+    .data-panel {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+/* 开始按钮容器 */
+.start-button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 时长显示 */
+.duration-display {
+    text-align: center;
+    padding: 8px 12px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    min-width: 100px;
+}
+
+.duration-label {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.duration-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2e7d32;
+}
+
+
+/* 当显示轨迹详情时锁定body */
+body.track-detail-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>设置 - 户外识途</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container settings-page">
+        <header class="header">
+            <div class="header-left">
+                <button class="btn-icon btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+            <div class="header-center">
+                <h1 class="app-title">设置</h1>
+            </div>
+            <div class="header-right">
+                <!-- 预留空间 -->
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- 设置列表 -->
+            <div class="settings-modules">
+                <!-- 账号与安全 -->
+                <div class="module">
+                    <div class="module-header">
+                        <h3><i class="fas fa-user-shield"></i> 账号与安全</h3>
+                    </div>
+                    <div class="module-content settings-list">
+                        <a href="#" class="setting-item" id="btn-profile">
+                            <i class="fas fa-user-circle"></i>
+                            <span>个人资料</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="#" class="setting-item" id="btn-password">
+                            <i class="fas fa-key"></i>
+                            <span>密码设置</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="#" class="setting-item" id="btn-authorization">
+                            <i class="fas fa-user-check"></i>
+                            <span>授权管理</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 应用设置 -->
+                <div class="module">
+                    <div class="module-header">
+                        <h3><i class="fas fa-cogs"></i> 应用设置</h3>
+                    </div>
+                    <div class="module-content settings-list">
+                        <a href="#" class="setting-item" id="btn-check-update">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>检查更新</span>
+                            <div class="update-status" id="update-status">已是最新版本</div>
+                        </a>
+                        <a href="#" class="setting-item" id="btn-clear-cache">
+                            <i class="fas fa-trash"></i>
+                            <span>清除缓存</span>
+                            <div class="cache-size" id="cache-size">45.2 MB</div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 关于与帮助 -->
+                <div class="module">
+                    <div class="module-header">
+                        <h3><i class="fas fa-info-circle"></i> 关于与帮助</h3>
+                    </div>
+                    <div class="module-content settings-list">
+                        <a href="#" class="setting-item" id="btn-about">
+                            <i class="fas fa-info"></i>
+                            <span>关于我们</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="#" class="setting-item" id="btn-help-feedback">
+                            <i class="fas fa-question-circle"></i>
+                            <span>帮助与反馈</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="#" class="setting-item" id="btn-privacy">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>隐私政策</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 退出登录模块（独立标红） -->
+                <div class="module logout-module">
+                    <div class="module-content settings-list">
+                        <a href="#" class="setting-item logout-item" id="btn-logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>退出登录</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 版本信息 -->
+                <div class="version-info">
+                    <p>户外识途 v1.0.0</p>
+                    <p class="version-detail">Build 2026.04.19.001</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="index.html">
+                    <i class="fas fa-home"></i>
+                    <span>探索</span>
+                </a>
+                <a href="profile.html">
+                    <i class="fas fa-user"></i>
+                    <span>个人中心</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>
